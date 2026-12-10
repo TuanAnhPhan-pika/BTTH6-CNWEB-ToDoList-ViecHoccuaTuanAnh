@@ -34,3 +34,12 @@ it('xóa công việc và cập nhật bộ đếm', async () => {
   expect(screen.queryByRole('checkbox', { name: 'Đọc sách' })).toBeNull();
   expect(screen.getByText('Còn 0 việc')).toBeInTheDocument();
 });
+
+it('hiện thông báo khi bộ lọc không có kết quả', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await addTask(user, 'Đọc sách');
+  await user.click(screen.getByRole('button', { name: 'Đã xong' }));
+  expect(screen.getByText('Chưa có công việc trong danh sách này.')).toBeInTheDocument();
+  expect(screen.queryByRole('checkbox')).toBeNull();
+});

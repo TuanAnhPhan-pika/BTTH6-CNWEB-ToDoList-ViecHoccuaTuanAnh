@@ -30,6 +30,8 @@ export default function App() {
     }
   }
 
+  const visibleTasks = filterTasks(tasks, filter);
+
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <section aria-labelledby="app-title" className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
@@ -74,8 +76,11 @@ export default function App() {
           <p className="text-sm text-slate-600">Còn {countRemaining(tasks)} việc</p>
         </div>
 
+        {visibleTasks.length === 0 && (
+          <p className="py-5 text-sm text-slate-600">Chưa có công việc trong danh sách này.</p>
+        )}
         <ul className="divide-y divide-slate-200">
-          {filterTasks(tasks, filter).map((task) => (
+          {visibleTasks.map((task) => (
             <li key={task.id} className="flex items-start justify-between gap-4 py-3">
               <label className="flex min-w-0 items-start gap-3 text-sm">
                 <input
