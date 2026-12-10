@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { trackTodoEvent } from './lib/analytics';
 import { countRemaining, createTask, filterTasks, loadTasks, removeTask, toggleTask } from './lib/todo.js';
 
 const filters = [
@@ -25,8 +26,13 @@ export default function App() {
       setTasks((current) => [...current, task]);
       setTitle('');
       setError('');
+      trackTodoEvent({ name: 'add_task', title_length: task.title.length });
     } catch (err) {
       setError((err as Error).message);
+      const length = title.trim().length;
+      if (length === 0 || length > 100) {
+        trackTodoEvent({ name: 'task_invalid', reason: length === 0 ? 'empty' : 'too_long' });
+      }
     }
   }
 
@@ -66,7 +72,11 @@ export default function App() {
                 key={value}
                 type="button"
                 aria-pressed={filter === value}
-                onClick={() => setFilter(value)}
+                onClick={() => {
+                  if (value === filter) return;
+                  setFilter(value);
+                  trackTodoEvent({ name: 'change_filter', filter: value });
+                }}
                 className={`rounded-md px-3 py-1.5 text-sm ${filter === value ? 'bg-white font-medium shadow-xs' : 'text-slate-600'}`}
               >
                 {label}
@@ -86,14 +96,20 @@ export default function App() {
                 <input
                   type="checkbox"
                   checked={task.done}
-                  onChange={() => setTasks((current) => toggleTask(current, task.id))}
+                  onChange={(event) => {
+                    setTasks((current) => toggleTask(current, task.id));
+                    if (event.target.checked) trackTodoEvent({ name: 'complete_task' });
+                  }}
                   className="mt-0.5 size-4 shrink-0 accent-slate-900"
                 />
                 <span className={`break-all ${task.done ? 'text-slate-500 line-through' : ''}`}>{task.title}</span>
               </label>
               <button
                 type="button"
-                onClick={() => setTasks((current) => removeTask(current, task.id))}
+                onClick={() => {
+                  setTasks((current) => removeTask(current, task.id));
+                  trackTodoEvent({ name: 'delete_task', was_done: task.done });
+                }}
                 className="rounded px-2 text-sm font-medium text-red-700 hover:bg-red-50"
               >
                 Xóa

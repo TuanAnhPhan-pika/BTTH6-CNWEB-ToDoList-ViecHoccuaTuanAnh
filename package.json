@@ -12,6 +12,8 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@firebase/analytics": "0.10.27",
+    "@firebase/app": "0.16.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -33,5 +35,8 @@
     "@testing-library/dom": {
       "@babel/code-frame": "7.27.1"
     }
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
