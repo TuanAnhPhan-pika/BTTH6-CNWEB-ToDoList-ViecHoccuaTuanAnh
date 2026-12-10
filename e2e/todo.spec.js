@@ -7,6 +7,8 @@ async function addTask(page, title) {
 
 test('thêm, hoàn thành và lọc công việc', async ({ page }) => {
   await page.goto('/');
+  await expect(page).toHaveTitle('Việc học của Tuấn Anh');
+  await expect(page.getByRole('heading', { name: 'Việc học của Tuấn Anh' })).toBeVisible();
   await addTask(page, 'Nộp báo cáo');
   await addTask(page, 'Đọc tài liệu');
   await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check();
