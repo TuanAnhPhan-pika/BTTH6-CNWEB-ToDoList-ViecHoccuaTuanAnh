@@ -3,6 +3,7 @@
 Ứng dụng Todo bằng Vite và React cho bài thực hành CI/CD. Danh sách công việc được lưu trong trình duyệt với khóa `todos`.
 
 [Bản production trên Vercel](https://btth6-viec-hoc-tuan-anh.vercel.app/)
+https://btth6-viec-hoc-tuan-anh.vercel.app/
 
 ## Chạy trên máy
 
