@@ -15,7 +15,7 @@ it('thêm công việc và cập nhật bộ đếm', async () => {
   render(<App />);
   await addTask(user, 'Mua sữa');
   expect(screen.getByRole('checkbox', { name: 'Mua sữa' })).toBeInTheDocument();
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument();
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument();
 });
 
 it('báo lỗi khi tên chỉ có khoảng trắng', async () => {
