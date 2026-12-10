@@ -36,7 +36,7 @@ export default function App() {
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <section aria-labelledby="app-title" className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
         <header className="mb-5 border-b border-slate-200 pb-4">
-          <h1 id="app-title" className="text-xl font-bold tracking-tight">Việc học của tôi</h1>
+          <h1 id="app-title" className="text-xl font-bold tracking-tight">Việc học của Tuấn Anh</h1>
         </header>
 
         <form onSubmit={handleAdd}>
